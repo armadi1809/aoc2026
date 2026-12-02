@@ -4,7 +4,6 @@ file = open("input.txt")
 directions = file.readline()
 
 color_map = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
-
 current_pos = 0
 for d in directions: 
     current_pos_n = current_pos % 6
@@ -17,28 +16,8 @@ for d in directions:
 print("Part 1: ", current_pos)
 
 directions_counter = Counter(directions)
-color_list = list(color_map.keys())
+part2_res = directions_counter["r"] * 6 + (5 + (directions_counter["v"] - 1) * 6) + (5 + (directions_counter["b"] - 1) * 6) + (5 + (directions_counter["g"] - 1) * 6) + (5 + (directions_counter["y"] - 1) * 6) + (5 + (directions_counter["o"] - 1) * 6) 
+print("Part 2: ", part2_res)
 
-distance_traveled = 0
-position = 0
-moves_taken = 0
-print("hereeee", len(directions))
-while moves_taken != len(directions):
-    direction_pos = position
-    while directions_counter[color_list[direction_pos]] == 0:
-        direction_pos = (direction_pos - 1) % 6
-
-
-    
-    directions_counter[color_list[direction_pos]] -= 1
-    moves_taken += 1
-    if direction_pos > position: 
-        distance_traveled += direction_pos - position
-    else:
-        distance_traveled += (6 - position + direction_pos) 
-    position = direction_pos
-    print(moves_taken)
-
-print("Part2: ", distance_traveled)
 
 
