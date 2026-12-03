@@ -2,7 +2,6 @@
 name = "aoc2026"
 version = "0.1.0"
 description = "Add your description here"
-readme = "README.md"
 authors = [
     { email = "azizrmadi@gmail.com" }
 ]
